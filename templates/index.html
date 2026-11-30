@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRKIT - QR Code Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                </div>
+                <h2>QRKIT</h2>
+            </div>
+
+            <p class="tagline">Simple. Fast. Customizable.</p>
+        </header>
+
+        <section class="hero">
+            <h1>Create your QR code.</h1>
+            <p>Turn any text or URL into a customizable QR code.</p>
+        </section>
+
+        <main class="main-content">
+
+            <section class="settings-panel">
+
+                <div class="input-section">
+                    <textarea placeholder="Enter the text or paste a URL..." id="qr-content"></textarea>
+                    <p class="input-hint">Enter the content you want to encode.</p>
+                </div>
+
+                <div class="color-section">
+
+                    <div class="color-options">
+                        <button class="color" type="button" aria-label="Black"
+                            style="background-color: #000000;"></button>
+                        <button class="color" type="button" aria-label="Blue"
+                            style="background-color: #3985FF;"></button>
+                        <button class="color" type="button" aria-label="Orange"
+                            style="background-color: #FF8A3D;"></button>
+                        <button class="color" type="button" aria-label="Green"
+                            style="background-color: #22C55E;"></button>
+                        <button class="color" type="button" aria-label="Pink"
+                            style="background-color: #EC4899;"></button>
+
+                        <label class="custom-color-wrapper" aria-label="Choose custom foreground color">
+                            <span>+</span>
+                            <input type="color" class="custom-color" value="#3985FF"
+                                aria-label="Choose custom foreground color">
+                        </label>
+                    </div>
+
+                    <div class="background-color-option">
+                        <div class="background-color" aria-label="White background"></div>
+                        <span>#FFFFFF</span>
+
+                        <label class="custom-background-wrapper" aria-label="Choose custom background color">
+                            <span>+</span>
+                            <input type="color" class="custom-background" value="#FFFFFF">
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="style-section">
+                    <div class="style-options">
+
+                        <button class="style-card" type="button">
+                            <span class="style-icon">◉</span>
+                            <span>Rounded</span>
+                        </button>
+
+                        <button class="style-card" type="button">
+                            <span class="style-icon">⠿</span>
+                            <span>Dots</span>
+                        </button>
+
+                        <button class="style-card" type="button">
+                            <span class="style-icon">▦</span>
+                            <span>Square</span>
+                        </button>
+
+                        <button class="style-card" type="button">
+                            <span class="style-icon">✥</span>
+                            <span>Classy</span>
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <div class="output-panel">
+
+                <section class="preview-panel">
+                    <div class="qr-preview">
+                        <div class="qr-placeholder">QR</div>
+                    </div>
+
+                    <p class="preview-hint">Your QR code preview</p>
+
+                </section>
+
+                <section class="download-section">
+
+                    <div class="download-options">
+
+                        <button class="download-button" type="button">
+                            <span>PNG</span>
+                            <span>↓</span>
+                        </button>
+
+                        <button class="download-button" type="button">
+                            <span>SVG</span>
+                            <span>↓</span>
+                        </button>
+
+                        <button class="download-button" type="button">
+                            <span>WEBP</span>
+                            <span>↓</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <p>QRKIT · Made with Python and Flask</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
