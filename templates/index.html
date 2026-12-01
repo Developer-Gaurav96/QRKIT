@@ -101,29 +101,39 @@
                 </div>
 
                 <div class="style-section">
+
                     <div class="style-options">
 
-                        <button class="style-card" type="button">
-                            <span class="style-icon">◉</span>
+                        <input type="radio" id="style-rounded" name="style" value="rounded" form="qr-form" {% if
+                            selected_style=="rounded" %}checked{% endif %}>
+                        <label for="style-rounded" class="style-card">
+                            <span class="style-icon pattern-rounded"></span>
                             <span>Rounded</span>
-                        </button>
+                        </label>
 
-                        <button class="style-card" type="button">
-                            <span class="style-icon">⠿</span>
+                        <input type="radio" id="style-dots" name="style" value="dots" form="qr-form" {% if
+                            selected_style=="dots" %}checked{% endif %}>
+                        <label for="style-dots" class="style-card">
+                            <span class="style-icon pattern-dots"></span>
                             <span>Dots</span>
-                        </button>
+                        </label>
 
-                        <button class="style-card" type="button">
-                            <span class="style-icon">▦</span>
+                        <input type="radio" id="style-square" name="style" value="square" form="qr-form" {% if
+                            selected_style=="square" %}checked{% endif %}>
+                        <label for="style-square" class="style-card">
+                            <span class="style-icon pattern-square"></span>
                             <span>Square</span>
-                        </button>
+                        </label>
 
-                        <button class="style-card" type="button">
-                            <span class="style-icon">✥</span>
+                        <input type="radio" id="style-classy" name="style" value="classy" form="qr-form" {% if
+                            selected_style=="classy" %}checked{% endif %}>
+                        <label for="style-classy" class="style-card">
+                            <span class="style-icon pattern-classy"></span>
                             <span>Classy</span>
-                        </button>
+                        </label>
 
                     </div>
+
                 </div>
 
             </section>
@@ -181,7 +191,7 @@
     <script>
         const customPicker = document.getElementById("custom-fill-picker");
         const customRadio = document.getElementById("color-custom");
- 
+
         document.querySelector(".custom-color-wrapper").addEventListener("click", function (event) {
             event.preventDefault();
 
@@ -196,6 +206,23 @@
             backgroundPreview.style.backgroundColor = this.value;
             backgroundHex.textContent = this.value;
         });
+
+        const form = document.getElementById("qr-form");
+
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+
+        form.addEventListener("submit", function () {
+            sessionStorage.setItem("qrkit-scroll-position", window.scrollY);
+        });
+
+        const savedPosition = sessionStorage.getItem("qrkit-scroll-position");
+
+        if (savedPosition !== null) {
+            window.scrollTo(0, Number(savedPosition));
+            sessionStorage.removeItem("qrkit-scroll-position");
+        }
     </script>
 
 
