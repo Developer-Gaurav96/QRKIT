@@ -4,6 +4,12 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('/static/fonts/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+}
 
 :root {
     --bg-primary: #030207;
@@ -67,18 +73,20 @@ body {
     align-items: center;
     padding: 20px 0;
     border-bottom: 1px solid var(--border-subtle);
-}
+    font-family: 'Space Grotesk', sans-serif;
 
-.logo {}
+}
 
 .tagline {
     color: var(--text-secondary);
     font-size: 14px;
+    font-family: 'Space Grotesk', sans-serif;
 }
 
 .hero {
     margin-top: 47px;
     margin-bottom: 37px;
+    font-family: 'Space Grotesk', sans-serif;
 }
 
 .hero h1 {
@@ -147,7 +155,7 @@ body {
     font-size: 14px;
     resize: vertical;
     outline: none;
-    padding: 10px;
+    padding: 13px;
 }
 
 .input-section textarea:focus {
@@ -300,6 +308,7 @@ body {
     text-align: center;
     color: var(--text-muted);
     font-size: 12px;
+    font-family: 'Space Grotesk', sans-serif;
 }
 
 
@@ -380,22 +389,24 @@ body {
 .logo-icon {
     width: 36px;
     height: 36px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgba(168, 85, 247, 0.12);
-    color: var(--accent-primary);
-    border-radius: var(--radius-sm);
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
-.logo-icon::before {
-    content: "▦";
-    font-size: 25px;
-    line-height: 1;
+.gradient-text {
+    background: linear-gradient(110deg,
+            #7C3AED 0%,
+            #9333EA 50%,
+            #A855F7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
-@media (max-width: 900px){
-    .app-container{
+@media (max-width: 900px) {
+    .app-container {
         padding: 24px;
     }
 
@@ -403,34 +414,34 @@ body {
         gap: 20px;
     }
 
-    .settings-panel{
+    .settings-panel {
         padding: 22px;
     }
 
-    .hero h1{
+    .hero h1 {
         font-size: 34px;
     }
 }
 
-@media (max-width: 600px){
-    .app-container{
+@media (max-width: 600px) {
+    .app-container {
         padding: 18px;
     }
 
-    .header{
+    .header {
         padding: 16px 0;
     }
 
-    .tagline{
+    .tagline {
         font-size: 12px;
     }
 
-    .hero{
+    .hero {
         margin-top: 32px;
         margin-bottom: 28px;
     }
 
-    .hero h1{
+    .hero h1 {
         font-size: 29px;
     }
 
@@ -438,28 +449,28 @@ body {
         font-size: 14px;
     }
 
-    .main-content{
+    .main-content {
         grid-template-columns: 1fr;
     }
 
-    .settings-panel{
+    .settings-panel {
         padding: 20px;
     }
 
-    .preview-panel{
+    .preview-panel {
         min-height: 340px;
     }
 
-    .qr-preview{
+    .qr-preview {
         width: 100%;
         max-width: 240px;
     }
 
-    .download-section{
+    .download-section {
         padding: 20px;
     }
 
-    .footer{
+    .footer {
         margin-top: 28px;
     }
 }
@@ -469,16 +480,16 @@ body {
         padding: 14px;
     }
 
-    .hero h1{
+    .hero h1 {
         font-size: 26px;
     }
 
-    .color-options{
+    .color-options {
         gap: 9px;
     }
 
-    .settings-panel{
+    .settings-panel {
         padding: 16px;
-        
+
     }
 }
