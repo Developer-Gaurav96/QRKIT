@@ -41,41 +41,49 @@
 
                 <div class="color-section">
 
-                    <div class="color-options"><input type="radio" id="color-black" name="fill_color" value="#000000"
-                            form="qr-form" {% if fill_color=="#000000" %}checked{% endif %}>
+
+                    <div class="color-options">
+                        <input type="radio" id="color-black" name="fill_color" value="#000000" form="qr-form" {% if
+                            selected_fill_color=="#000000" %}checked{% endif %}>
                         <label for="color-black" class="color" style="background-color: #000000;"
                             aria-label="Black"></label>
 
-
                         <input type="radio" id="color-blue" name="fill_color" value="#3985FF" form="qr-form" {% if
-                            fill_color=="#3985FF" %}checked{% endif %}>
+                            selected_fill_color=="#3985FF" %}checked{% endif %}>
                         <label for="color-blue" class="color" style="background-color: #3985FF;"
                             aria-label="Blue"></label>
 
-
                         <input type="radio" id="color-orange" name="fill_color" value="#FF8A3D" form="qr-form" {% if
-                            fill_color=="#FF8A3D" %}checked{% endif %}>
+                            selected_fill_color=="#FF8A3D" %}checked{% endif %}>
                         <label for="color-orange" class="color" style="background-color: #FF8A3D;"
                             aria-label="Orange"></label>
 
-
                         <input type="radio" id="color-green" name="fill_color" value="#22C55E" form="qr-form" {% if
-                            fill_color=="#22C55E" %}checked{% endif %}>
+                            selected_fill_color=="#22C55E" %}checked{% endif %}>
                         <label for="color-green" class="color" style="background-color: #22C55E;"
                             aria-label="Green"></label>
 
-
                         <input type="radio" id="color-pink" name="fill_color" value="#EC4899" form="qr-form" {% if
-                            fill_color=="#EC4899" %}checked{% endif %}>
+                            selected_fill_color=="#EC4899" %}checked{% endif %}>
                         <label for="color-pink" class="color" style="background-color: #EC4899;"
                             aria-label="Pink"></label>
 
+                        <input type="radio" id="color-custom" name="fill_color" value="custom" form="qr-form" {% if
+                            selected_fill_color=="custom" %}checked{% endif %}>
+
                         <label class="custom-color-wrapper" aria-label="Choose custom foreground color">
                             <span>+</span>
-                            <input type="color" name="custom_fill_color" form="qr-form" class="custom-color"
-                                value="{{ fill_color }}" aria-label="Choose custom foreground color">
                         </label>
+
+                        <label class="custom-color-preview" for="color-custom"
+                            aria-label="Select custom foreground color">
+                            <span style="background-color: {{ fill_color }};"></span>
+                        </label>
+
+                        <input type="color" id="custom-fill-picker" name="custom_fill_color" form="qr-form"
+                            class="custom-color" value="{{ fill_color }}" aria-label="Choose custom foreground color">
                     </div>
+
 
                     <div class="background-color-option">
                         <div class="background-color" aria-label="White background"></div>
@@ -165,6 +173,20 @@
         </footer>
 
     </div>
+
+
+    <script>
+        const customPicker = document.getElementById("custom-fill-picker");
+        const customRadio = document.getElementById("color-custom");
+
+        document.querySelector(".custom-color-wrapper").addEventListener("click", function (event) {
+            event.preventDefault();
+
+            customRadio.checked = true;
+            customPicker.click();
+        });
+    </script>
+
 
 </body>
 

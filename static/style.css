@@ -182,7 +182,33 @@ body {
     cursor: pointer;
 }
 
-.custom-color,
+.custom-color {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+    border: 1px solid var(--border-primary);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.custom-color::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.custom-color::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.custom-color::-moz-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
 .custom-background {
     width: 35px;
     height: 35px;
@@ -435,6 +461,40 @@ body {
 .color-options input[type="radio"]:focus-visible + .color{
     outline: 2px solid var(--accent-hover);
     outline-offset: 5px;
+}
+
+.color-options input#color-custom:checked ~ .custom-color {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+.custom-color-preview {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border: 1px solid var(--border-primary);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.custom-color-preview span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.color-options input#color-custom:checked ~ .custom-color-preview {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+.custom-color {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 
 @media (max-width: 900px) {
