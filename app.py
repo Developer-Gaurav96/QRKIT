@@ -1,13 +1,36 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
+import qrcode
+import io
+import base64
+
 
 app = Flask(__name__)
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def home():
-    return render_template("index.html")
+    qr_base64 = None
+    if request.method == "POST":
+        content = request.form.get("content")
+        qr_image = generate_qr(content)
+        buffer = io.BytesIO()
+        qr_image.save(buffer, format="PNG")
+        buffer.seek(0)
+        qr_base64 = base64.b64encode(buffer.getvalue()).decode("utf-8")
+
+    return render_template("index.html", qr_code=qr_base64)
     
+def generate_qr(content):
+    qr = qrcode.QRCode(
+        version=1,
+        box_size=10,
+        border=4
+    )
 
+    qr.add_data(content)
+    qr.make(fit=True)
 
+    img = qr.make_image(fill_color="black", back_color="white")
+    return img
 
 if __name__ == "__main__":
     app.run(debug=True)

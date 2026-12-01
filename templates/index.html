@@ -19,6 +19,8 @@
             <p class="tagline">Simple · Fast · Customizable.</p>
         </header>
 
+
+
         <section class="hero">
             <h1>Create Your <span class="gradient-text">QR Code.</span></h1>
             <p>Turn any text or URL into a customizable QR code.</p>
@@ -29,8 +31,12 @@
             <section class="settings-panel">
 
                 <div class="input-section">
-                    <textarea placeholder="Enter the text or paste a URL..." id="qr-content"></textarea>
-                    <p class="input-hint">Enter the content you want to encode.</p>
+                    <form method="POST">
+                        <textarea name="content" placeholder="Enter the text or paste a URL..." id="qr-content"
+                            required></textarea>
+                        <p class="input-hint">Enter the content you want to encode.</p>
+                        <button type="submit">Generate QR Code</button>
+                    </form>
                 </div>
 
                 <div class="color-section">
@@ -98,7 +104,11 @@
 
                 <section class="preview-panel">
                     <div class="qr-preview">
+                        {% if qr_code %}
+                        <img src="data:image/png;base64,{{ qr_code }}" alt="Generated QR Code">
+                        {% else %}
                         <div class="qr-placeholder">QR</div>
+                        {% endif %}
                     </div>
 
                     <p class="preview-hint">Your QR code preview</p>
