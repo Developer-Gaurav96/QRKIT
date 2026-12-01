@@ -35,7 +35,7 @@
                         <textarea name="content" placeholder="Enter the text or paste a URL..." id="qr-content"
                             required>{{ content }}</textarea>
                         <p class="input-hint">Enter the content you want to encode.</p>
-                        <button type="submit">Generate QR Code</button>
+                        <button type="submit" id="generate-button">Generate QR Code</button>
                     </form>
                 </div>
 
@@ -153,28 +153,57 @@
 
                 </section>
 
+
                 <section class="download-section">
 
                     <div class="download-options">
 
-                        <button class="download-button" type="button">
-                            <span>PNG</span>
-                            <span>↓</span>
-                        </button>
+                        <form method="POST" action="{{ url_for('download_qr', file_format='png') }}" id="png-form">
+                            <input type="hidden" name="content" id="png-content">
+                            <input type="hidden" name="fill_color" id="png-fill">
+                            <input type="hidden" name="custom_fill_color" id="png-custom-fill">
+                            <input type="hidden" name="back_color" id="png-back">
+                            <input type="hidden" name="style" id="png-style">
 
-                        <button class="download-button" type="button">
-                            <span>SVG</span>
-                            <span>↓</span>
-                        </button>
+                            <button class="download-button" id="png-button" type="submit" {% if not qr_code %}disabled{%
+                                endif %}>
+                                <span>PNG</span>
+                                <span>↓</span>
+                            </button>
+                        </form>
 
-                        <button class="download-button" type="button">
-                            <span>WEBP</span>
-                            <span>↓</span>
-                        </button>
+                        <form method="POST" action="{{ url_for('download_qr', file_format='svg') }}" id="svg-form">
+                            <input type="hidden" name="content" id="svg-content">
+                            <input type="hidden" name="fill_color" id="svg-fill">
+                            <input type="hidden" name="custom_fill_color" id="svg-custom-fill">
+                            <input type="hidden" name="back_color" id="svg-back">
+                            <input type="hidden" name="style" id="svg-style">
+
+                            <button class="download-button" id="svg-button" type="submit" {% if not qr_code %}disabled{%
+                                endif %}>
+                                <span>SVG</span>
+                                <span>↓</span>
+                            </button>
+                        </form>
+
+                        <form method="POST" action="{{ url_for('download_qr', file_format='webp') }}" id="webp-form">
+                            <input type="hidden" name="content" id="webp-content">
+                            <input type="hidden" name="fill_color" id="webp-fill">
+                            <input type="hidden" name="custom_fill_color" id="webp-custom-fill">
+                            <input type="hidden" name="back_color" id="webp-back">
+                            <input type="hidden" name="style" id="webp-style">
+
+                            <button class="download-button" id="webp-button" type="submit" {% if not qr_code
+                                %}disabled{% endif %}>
+                                <span>WEBP</span>
+                                <span>↓</span>
+                            </button>
+                        </form>
 
                     </div>
 
                 </section>
+
 
             </div>
 
@@ -223,6 +252,48 @@
             window.scrollTo(0, Number(savedPosition));
             sessionStorage.removeItem("qrkit-scroll-position");
         }
+
+        const mainForm = document.getElementById("qr-form");
+
+        const downloadForms = [
+            document.getElementById("png-form"),
+            document.getElementById("svg-form"),
+            document.getElementById("webp-form")
+        ];
+
+        downloadForms.forEach(function (downloadForm) {
+            downloadForm.addEventListener("submit", function () {
+
+                const formData = new FormData(mainForm);
+
+                downloadForm.querySelectorAll('input[type="hidden"]').forEach(function (input) {
+                    input.value = formData.get(input.name) ?? "";
+                });
+
+            });
+        });
+
+        const contentInput = document.getElementById("qr-content");
+        const generateButton = document.getElementById("generate-button");
+
+        const previewExists = {{ 'true' if qr_code else 'false' }};
+
+        const downloadButtons = [
+            document.getElementById("png-button"),
+            document.getElementById("svg-button"),
+            document.getElementById("webp-button")
+        ];
+
+        function updateGenerateButton() {
+            generateButton.classList.toggle("active", contentInput.value.trim() !== "");
+        }
+
+        contentInput.addEventListener("input", updateGenerateButton);
+        updateGenerateButton();
+
+        downloadButtons.forEach(function (button) {
+            button.classList.toggle("active", previewExists);
+        });
     </script>
 
 

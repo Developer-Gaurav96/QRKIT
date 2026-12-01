@@ -577,6 +577,22 @@ button[type="submit"]:active {
     box-shadow: 0 2px 8px rgba(126, 34, 206, 0.2);
 }
 
+.download-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+#generate-button.active,
+.download-button.active {
+    background: var(--gradient-accent);
+}
+
+#generate-button,
+.download-button {
+    background: var(--bg-secondary);
+}
+
 @media (max-width: 900px) {
     .app-container {
         padding: 24px;
