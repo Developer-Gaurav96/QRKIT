@@ -8,12 +8,22 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def home():
+    content = ""
     fill_color = "#000000"
     back_color = "#FFFFFF"
     qr_base64 = None
+    selected_fill_color = "#000000"
+
     if request.method == "POST":
         content = request.form.get("content")
-        fill_color = request.form.get("fill_color", "#000000")
+        selected_fill_color = request.form.get("fill_color", "#000000")
+
+        if selected_fill_color == "custom":
+            fill_color = request.form.get("custom_fill_color", "#000000")
+
+        else:
+            fill_color = selected_fill_color
+            
         back_color = request.form.get("back_color", "#FFFFFF")
         qr_image = generate_qr(content, fill_color, back_color)
         buffer = io.BytesIO()
@@ -24,7 +34,9 @@ def home():
     return render_template("index.html",
                            qr_code=qr_base64,
                            back_color=back_color,
-                           fill_color=fill_color    )
+                           fill_color=fill_color ,
+                           selected_fill_color=selected_fill_color,
+                           content=content   )
     
 def generate_qr(content, fill_color, back_color):
     qr = qrcode.QRCode(

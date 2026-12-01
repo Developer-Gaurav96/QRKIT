@@ -33,7 +33,7 @@
                 <div class="input-section">
                     <form method="POST" id="qr-form">
                         <textarea name="content" placeholder="Enter the text or paste a URL..." id="qr-content"
-                            required></textarea>
+                            required>{{ content }}</textarea>
                         <p class="input-hint">Enter the content you want to encode.</p>
                         <button type="submit">Generate QR Code</button>
                     </form>
@@ -86,13 +86,15 @@
 
 
                     <div class="background-color-option">
-                        <div class="background-color" aria-label="White background"></div>
-                        <span>#FFFFFF</span>
+                        <div class="background-color" style="background-color: {{ back_color }};"
+                            aria-label="Background color preview"></div>
+
+                        <span>{{ back_color }}</span>
 
                         <label class="custom-background-wrapper" aria-label="Choose custom background color">
                             <span>+</span>
-                            <input type="color" form="qr-form" name="back_color" class="custom-background"
-                                value="{{ back_color }}">
+                            <input type="color" id="custom-back-picker" form="qr-form" name="back_color"
+                                class="custom-background" value="{{ back_color }}">
                         </label>
                     </div>
 
@@ -175,17 +177,27 @@
     </div>
 
 
+
     <script>
         const customPicker = document.getElementById("custom-fill-picker");
         const customRadio = document.getElementById("color-custom");
-
+ 
         document.querySelector(".custom-color-wrapper").addEventListener("click", function (event) {
             event.preventDefault();
 
             customRadio.checked = true;
             customPicker.click();
         });
+        const backgroundPicker = document.getElementById("custom-back-picker");
+        const backgroundPreview = document.querySelector(".background-color");
+        const backgroundHex = backgroundPreview.nextElementSibling;
+
+        backgroundPicker.addEventListener("input", function () {
+            backgroundPreview.style.backgroundColor = this.value;
+            backgroundHex.textContent = this.value;
+        });
     </script>
+
 
 
 </body>
