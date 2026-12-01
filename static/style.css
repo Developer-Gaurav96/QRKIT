@@ -405,6 +405,38 @@ body {
     color: transparent;
 }
 
+.qr-preview img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.color-options input[type="radio"]{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.color{
+    position: relative;
+    display: inline-flex;   
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.color-options input[type="radio"]:checked + .color{
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+.color-options input[type="radio"]:focus-visible + .color{
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 5px;
+}
+
 @media (max-width: 900px) {
     .app-container {
         padding: 24px;
