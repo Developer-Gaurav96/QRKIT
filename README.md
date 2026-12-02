@@ -1,106 +1,108 @@
 # QRKIT
 
-An application which produces and can further personalise QR codes for both text and URLs.
+This app creates and customises text and URL QR codes.
 
-It enables users to decide which style of QR code they wish to produce, and also allows them to alter the colours of both the foreground and background. Users can view and download their personalised QR code in various file types.
+Users can select the type of QR code to create, as well as change the colours of the foreground and background. The personalised QR code can then be viewed and downloaded in multiple file formats.
 
-My key aims were to develop an application that is both practical and user-friendly. In doing so I investigated how Python and Flask can be used to produce and manipulate images via a web page.
+My main objective was to design an easy to use and functional app. Throughout my project I explored how Python can, along with Flask, be used to both create and modify images on a web page.
 
-## View of application
+## Application preview
 
-![QRKIT](assets/qrkit_preview.png)
+![QRKIT Preview](assets/qrkit_preview.png)
 
-## How I made it
+## How I created my application
 
-As previously mentioned I developed my application using Python, in addition to HTML, CSS and JavaScript.
+As outlined earlier, my application was created using Python. As well as this, HTML, CSS and JavaScript were also used.
 
-- [Flask](https://github.com/pallets/flask) – for routing and receiving information
+- [Flask](https://github.com/pallets/flask): Used for directing and gathering data.
 
-- HTML – to structure the web based application
+- HTML: To form the web based application.
 
-- CSS – for designing and ensuring that the application is responsive
+- CSS: For designing and making the application responsive.
 
-- JavaScript – to facilitate colour visualisation and manage forms
+- JavaScript: For colour display and for use with forms.
 
-- [qrcode](https://github.com/lincolnloop/python-qrcode) – to produce and further personalise QR codes
+- [qrcode](https://github.com/lincolnloop/python-qrcode): For creation and customisation of QR codes.
 
-- [Pillow](https://github.com/python-pillow/Pillow) – to manipulate image colours and file types
+- [Pillow](https://github.com/python-pillow/Pillow): For colour and file format modification.
 
-## Application functionality
+## Application features
 
-- Produce QR codes for text and/or URLs.
-- Decide upon a QR code type; the options are: Rounded, Dots, Square and Classy.
-- Pick from default foreground colours.
-- Alter both the foreground and background colours.
-- Visualise the resulting QR code.
-- Download the produced QR code in PNG, SVG and/or WEBP format.
-- Confirm and check that correct information has been entered and that a valid QR type has been selected.
-- Ensure that the foreground and background colours are not the same.
-- Visualise colours when manually inputting them.
+- Create text and/or URL QR codes.
+- Select between 4 QR types - ‘Rounded’, ‘Dots’, ‘Square’ and ‘Classy’.
+- Choose from standard colours for the foreground.
+- Change colours of both the foreground and background.
+- Display the created QR code.
+- Download the QR code in PNG, SVG and/or WEBP format.
+- Validate that appropriate data has been entered and a suitable QR type has been selected.
+- Ensure that the colours of the background and foreground are different.
+- Display colours if these are typed in by the user.
 
-## Want to try it?
+## Want to test it?
 
-You will need to have Python 3 and pip installed on your computer.
+Access the application at: https://qrkit-o54q.onrender.com
 
-**1. Copy the repo**
+To do this you must first install Python 3 and pip on your computer.
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Developer-Gaurav96/QRKIT.git
 cd QRKIT
 ```
 
-**2. Create a virtual environment**
+**2. Generate a virtual environment**
 
 ```bash
 python -m venv .venv
 ```
 
-**3. Activate it.**
+**3. And then activate it.**
 
-For Linux and macOS:
+On Linux and macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-For Windows:
+On Windows:
 
 ```powershell
 .venv\Scripts\activate
 ```
 
-**4. Install the required libraries**
+**4. Install necessary libraries**
 
 ```bash
 pip install Flask "qrcode[pil]"
 ```
 
-**5. Run QRKIT**
+**5. Launch QRKIT**
 
 ```bash
 python app.py
 ```
 
-Finally, enter this URL into your favoured web browser:
+Finally, type the following URL into your preferred web browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## What I learned
+## What I learnt
 
-Working on QRKIT enabled me to investigate how Flask processes information from forms and how Python libraries can be used to produce and manipulate images.
+Creating the QRKIT application allowed me to explore how Flask collects form data and also how Python libraries can be employed to create and modify images.
 
-In particular I discovered how to utilise various QR types and manually input colours (using Pillow) and how to output images in a range of file types including SVG.
+I learnt how to use differing QR types and to type in colours (using Pillow). Moreover, I explored how to save images in diverse file types such as SVG.
 
-Furthermore I developed my knowledge of HTML forms, CSS design, JavaScript event functions, information confirmation and dealing with a variety of file types.
+I further enhanced my knowledge of HTML forms, CSS design, JavaScript event functions, validation and handling different file types.
 
-I found it especially difficult to ensure that manually inputted colours and chosen QR types were successfully utilised in the PNG, SVG and WEBP files. Investigating and then overcoming these problems increased my comprehension of the image production processes within the QR code library.
+Ensuring that colours that had been typed in by a user, as well as selected QR types, were correctly implemented in PNG, SVG and WEBP files proved to be particularly challenging. By researching and then resolving these issues I deepened my understanding of the image creation methods adopted in the QR code library.
 
-## AI Note
+## AI Information
 
-During the development of my application I referred to ChatGPT in order to firstly enhance my understanding of errors, and then to research and evaluate ways of overcoming them. I also used it to both explain and analyse code. I analysed, modified and tested any recommended alterations.
+Whilst developing my application I consulted ChatGPT. Firstly this aided my understanding of issues that I was experiencing. Following this, I used it to research and assess potential solutions. In addition, I used this AI to clarify and analyse code. Any suggested changes were analysed, amended and then tested.
 
 ---
 
-Learning… and producing! :D
+Learning... and creating! :D
