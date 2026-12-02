@@ -32,6 +32,11 @@
 
                 <div class="input-section">
                     <form method="POST" id="qr-form">
+
+                        {% if error %}
+                        <p class="error-message">{{ error }}</p>
+                        {% endif %}
+
                         <textarea name="content" placeholder="Enter the text or paste a URL..." id="qr-content"
                             required>{{ content }}</textarea>
                         <p class="input-hint">Enter the content you want to encode.</p>
@@ -220,6 +225,13 @@
     <script>
         const customPicker = document.getElementById("custom-fill-picker");
         const customRadio = document.getElementById("color-custom");
+
+        const customColorPreview = document.querySelector(".custom-color-preview span");
+
+        customPicker.addEventListener("input", function () {
+            customColorPreview.style.backgroundColor = this.value;
+            customRadio.checked = true;
+        });
 
         document.querySelector(".custom-color-wrapper").addEventListener("click", function (event) {
             event.preventDefault();

@@ -593,6 +593,12 @@ button[type="submit"]:active {
     background: var(--bg-secondary);
 }
 
+.error-message {
+    color: var(--danger);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
 @media (max-width: 900px) {
     .app-container {
         padding: 24px;
