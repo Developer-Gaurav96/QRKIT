@@ -8,7 +8,7 @@ My main objective was to design an easy to use and functional app. Throughout my
 
 ## Application preview
 
-![QRKIT Preview](assets/qrkit_preview.png)
+![QRKIT](assets/qrkit_screenshot.png)
 
 ## How I created my application
 
